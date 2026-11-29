@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""viz_surfaces.py - 3D surface visualisations for the QOBLIB QUBO hackathon.
+"""many_samps_viz_surfaces.py - 3D surface visualisations for the QOBLIB QUBO hackathon.
 
 Pure NumPy + Matplotlib: no Divi / Maestro needed (partitioned SA never builds circuits).
 
-    python viz_surfaces.py --demo                       # synthetic data, all figures
-    python viz_surfaces.py --sweep results/sweep.csv    # SA hyper-parameter surface
-    python viz_surfaces.py --qubo block.npy             # QAOA/CVaR landscape of a saved block Q
+    python plots/many_samps_viz_surfaces.py --demo                       # synthetic data, all figures
+    python plots/many_samps_viz_surfaces.py --sweep results/sweep.csv    # SA hyper-parameter surface
+    python plots/many_samps_viz_surfaces.py --qubo block.npy             # QAOA/CVaR landscape of a saved block Q
 
-Figures (saved to figures/):
+Figures (saved to plots/figures/):
   1. sa_param_surface   : final objective vs (sa_sweeps, group_size)      [from CSV or demo]
   2. qubo_pca_landscape : relaxed QUBO energy over the plane spanned by the top-2 PCA
                           directions of an SA trajectory (orqviz-style PCA scan), trajectory on top
@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import cm
 
-OUT = Path("figures"); OUT.mkdir(exist_ok=True)
+OUT = Path(__file__).resolve().parent / "figures"; OUT.mkdir(exist_ok=True)
 
 
 def energies(Q, X):

@@ -5,6 +5,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # repo root: qoblib_tools & co.
 from asset_groups import BlockEvaluator, _net_configs, _load as load, sa_start   # signatures: check
 from qaoa_signed_blocks import block_qubo, decode
 from quantum_reheat import QAOASeedStage, QuantumStats

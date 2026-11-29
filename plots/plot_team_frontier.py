@@ -4,8 +4,8 @@ x = largest instance (binary variables) the team has entered; y = share of conte
 (boards with at least one other team) that the team won or tied. Marker area ~ contested boards.
 Our team's accounts are merged (``TEAM`` in plot_head_to_head.py); other teams are not named.
 
-    .venv/bin/python plot_team_frontier.py            # handin/team_frontier_dark.png
-    .venv/bin/python plot_team_frontier.py --light    # handin/team_frontier_light.png
+    .venv/bin/python plots/plot_team_frontier.py            # handin/team_frontier_dark.png
+    .venv/bin/python plots/plot_team_frontier.py --light    # handin/team_frontier_light.png
 """
 
 from __future__ import annotations

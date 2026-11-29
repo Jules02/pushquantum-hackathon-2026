@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """handin_viz.py - presentation figures straight from a folder of .sol files (no JSON, no QOBLIB download).
 
-    python handin_viz.py handin/            # -> figures/handin_*.png
+    python plots/handin_viz.py handin/            # -> plots/figures/handin_*.png
 
 Needs only numpy, scipy, pandas, matplotlib. Instance size / budget / lambda come from the file name + header.
 """
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib import cm
 from scipy.interpolate import RBFInterpolator
 
-OUT = Path("figures"); OUT.mkdir(exist_ok=True)
+OUT = Path(__file__).resolve().parent / "figures"; OUT.mkdir(exist_ok=True)
 plt.rcParams.update({"figure.facecolor": "white", "axes.labelsize": 11, "axes.titlesize": 13})
 NAME = re.compile(r"po_a(\d+)_t(\d+)_(orig|s\d+)")
 

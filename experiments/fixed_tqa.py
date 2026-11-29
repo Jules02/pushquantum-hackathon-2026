@@ -11,16 +11,16 @@ Measured on a050 blocks (λ 1e-4): p = 20 and p = 30 found the exact block optim
 blocks tested (p = 3 and p = 10 did not); energy vs Δt falls smoothly up to Δt ≈ 1.3-1.6
 and jumps up beyond (Trotter breakdown).
 
-    python fixed_tqa.py                 # Qoro cloud, po_a050_t10_orig_b020, all 8 λ, seed 1
-    python fixed_tqa.py --local         # same on local CPUs
-    python fixed_tqa.py --quick         # cloud calibration (λ 1e-2, 2 sweeps, a few credits)
-    python fixed_tqa.py --instance po_a010_t10_orig_b004 --lams 1e-6 1e-4 1e-2
+    python experiments/fixed_tqa.py                 # Qoro cloud, po_a050_t10_orig_b020, all 8 λ, seed 1
+    python experiments/fixed_tqa.py --local         # same on local CPUs
+    python experiments/fixed_tqa.py --quick         # cloud calibration (λ 1e-2, 2 sweeps, a few credits)
+    python experiments/fixed_tqa.py --instance po_a010_t10_orig_b004 --lams 1e-6 1e-4 1e-2
 
 Other options pass through to tqa_vs_random_cloud.py / tqa_vs_random.py (e.g. --hours,
 --min-credits, --in-flight, --workers, --dt-sampling geom). Results go to
 AutoData/quantum_annealing/<problem>_p30_cloud_fixedtqa/ (or _p30_fixedtqa locally); each
 run.json holds dt_grid / dt_curve_mean (mean energy vs Δt). Replot:
-python plot_tqa_vs_random.py <folder>
+python experiments/plot_tqa_vs_random.py <folder>
 """
 
 import sys
@@ -51,7 +51,7 @@ DEFAULTS = [
     "--tag",
     "_fixedtqa",
     "--root",
-    str(Path(__file__).resolve().parent / "AutoData" / "quantum_annealing"),
+    str(Path(__file__).resolve().parent.parent / "AutoData" / "quantum_annealing"),
 ]
 DT_RANGE = [
     "--dt-range",

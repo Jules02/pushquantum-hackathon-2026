@@ -8,9 +8,9 @@ a block is solved on a snapshot of the portfolio and its result is accepted only
 still improves the *current* portfolio. All runs (λ x init x seed) go at the same time.
 Measured: the cloud solves ~6 blocks per minute whatever is in flight, ~0.06 credits per block.
 
-    python tqa_vs_random_cloud.py --quick        # calibration: 1 λ, 1 seed, 2 sweeps max (a few credits)
-    python tqa_vs_random_cloud.py                # po_a050_t10_orig_b020, λ 1e-6 1e-4 1e-2, seeds 1-2
-    python plot_tqa_vs_random.py AutoData/po_a050_t10_orig_b020_p3_cloud   # replot only
+    python experiments/tqa_vs_random_cloud.py --quick        # calibration: 1 λ, 1 seed, 2 sweeps max (a few credits)
+    python experiments/tqa_vs_random_cloud.py                # po_a050_t10_orig_b020, λ 1e-6 1e-4 1e-2, seeds 1-2
+    python experiments/plot_tqa_vs_random.py AutoData/po_a050_t10_orig_b020_p3_cloud   # replot only
 
 Safety: no new blocks once the balance is below --min-credits or after --hours; runs
 stopped that way are marked "converged": false in their run.json.
@@ -28,13 +28,18 @@ from pathlib import Path
 import numpy as np
 from dotenv import load_dotenv
 
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # repo root: qoblib_tools & co.
+# These scripts use the older auto_runner.py (RISKS, Task, make_task, ...), kept in previous_init_comp/
+_sys.path.insert(0, str(_Path(__file__).resolve().parent / "previous_init_comp"))
 import auto_runner as ar
 import qoblib_tools as qt
 from asset_groups import BlockEvaluator, block_schedule, grouping_fn
 from auto_worker import load_instance_dir
 from qaoa_signed_blocks import QAOABlockSolver, dt_summary
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parent.parent
 load_dotenv(REPO / ".env")
 
 from divi.backends import JobConfig, QoroService  # noqa: E402  (needs the API key loaded)
@@ -254,7 +259,7 @@ def main(argv: list[str] | None = None) -> int:
     import plot_tqa_vs_random
 
     plot_tqa_vs_random.plot(problem_dir)
-    print(f"replot without re-running: python plot_tqa_vs_random.py {problem_dir}")
+    print(f"replot without re-running: python experiments/plot_tqa_vs_random.py {problem_dir}")
     return 0
 
 

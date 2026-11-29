@@ -7,9 +7,9 @@ searches its time step through the Monte Carlo starting population), check each 
 and store one run.json per run. Plotting is separate (plot_tqa_vs_random.py); it is
 called once at the end and can be rerun on its own without executing anything again.
 
-    python tqa_vs_random.py                                    # po_a010_t10_orig_b004, 64 runs
-    python tqa_vs_random.py --quick                            # smoke test: 2 λ, 1 seed, 10 s limit
-    python plot_tqa_vs_random.py AutoData/po_a010_t10_orig_b004_p3  # plot only
+    python experiments/tqa_vs_random.py                                    # po_a010_t10_orig_b004, 64 runs
+    python experiments/tqa_vs_random.py --quick                            # smoke test: 2 λ, 1 seed, 10 s limit
+    python experiments/plot_tqa_vs_random.py AutoData/po_a010_t10_orig_b004_p3  # plot only
 
 Output: AutoData/<problem>_p<p>/l<λ>/{random,tqa}<seed>/ (sol, result json, run.json, run.log);
 the plot and the CSVs go in AutoData/<problem>_p<p>/.
@@ -26,9 +26,14 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # repo root: qoblib_tools & co.
+# These scripts use the older auto_runner.py (RISKS, Task, make_task, ...), kept in previous_init_comp/
+_sys.path.insert(0, str(_Path(__file__).resolve().parent / "previous_init_comp"))
 import auto_runner as ar
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parent.parent
 WORKER = REPO / "auto_worker.py"
 INITS = ["random", "tqa"]
 FIXED = ["--no-sa", "--solver", "qaoa", "--qaoa-optimizer", "montecarlo"]
@@ -122,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     import plot_tqa_vs_random
 
     plot_tqa_vs_random.plot(problem_dir)
-    print(f"replot without re-running: python plot_tqa_vs_random.py {problem_dir}")
+    print(f"replot without re-running: python experiments/plot_tqa_vs_random.py {problem_dir}")
     return 0
 
 

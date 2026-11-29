@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """runs_to_data.py - .sol files (+ optional AutoRunner JSON) -> arrays/tables -> PCA + 3D surfaces.
 
-    python runs_to_data.py --sol-dir handin/            # JSON-free: only .sol files
-    python runs_to_data.py --json paste.txt --rundir AutoData/run_0134   # with JSON metadata
-    python runs_to_data.py --demo
+    python plots/runs_to_data.py --sol-dir handin/            # JSON-free: only .sol files
+    python plots/runs_to_data.py --json paste.txt --rundir AutoData/run_0134   # with JSON metadata
+    python plots/runs_to_data.py --demo
 """
 from __future__ import annotations
 import argparse, json
 from pathlib import Path
+
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root: qoblib_tools & co.
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.interpolate import RBFInterpolator
 
-OUT = Path("figures"); OUT.mkdir(exist_ok=True)
+OUT = Path(__file__).resolve().parent / "figures"; OUT.mkdir(exist_ok=True)
 
 
 # ---------- .sol -> arrays -------------------------------------------------

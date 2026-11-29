@@ -4,7 +4,7 @@
 Reads only AutoData/<problem>/l<λ>/<init><seed>/run.json, so it can be edited and rerun
 without executing anything again:
 
-    python plot_tqa_vs_random.py AutoData/po_a010_t10_orig_b004
+    python experiments/plot_tqa_vs_random.py AutoData/po_a010_t10_orig_b004
 
 Writes into that folder: gap_vs_lambda.png (300 dpi) and .pdf, gap_vs_lambda.csv
 (mean and std of the relative gap per λ and init) and all_runs.csv (one row per run).
