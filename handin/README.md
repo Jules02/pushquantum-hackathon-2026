@@ -14,11 +14,12 @@ beat the best-known value. **Full table, one row per file: [`RESULTS.md`](RESULT
 
 ## Headline rows
 
-Every file without a best-known value (our two largest instances), every file that beats the best-known value, and the one that is above it. All 130 rows: [`RESULTS.md`](RESULTS.md).
+Every file without a best-known value (a200 and a400), every file that beats the best-known value, and the one that is above it. All 131 rows: [`RESULTS.md`](RESULTS.md).
 
 | file | assets x days | binary vars | score | best known | gap | how it was found |
 |---|---|---:|---:|---:|---:|---|
 | `po_a400_t15_orig_b100_l1e-3.sol` | 400 x 15 | 36,165 | -3162386 | — | — | day_swap_parallel.py: 16 rounds x 6 day shards, pair-move descent + per-day ILS (ruin/shrink kicks, threshold acceptance, two-day moves) |
+| `po_a400_t15_s00_b100_l1e-3.sol` | 400 x 15 | 36,165 | -2813400 | — | — | day_swap_parallel.py: 12 rounds x 6 day shards, pair-move descent + per-day ILS, from results/day_swap_par_s00/empty_start.sol |
 | `po_a200_t10_orig_b050_l1e-3.sol` | 200 x 10 | 12,110 | -840155 | — | — | day_swap.py: whole-day pair-move descent + per-day ILS from results/day_swap_par/a200_t10/round03_start.sol |
 | `po_a050_t15_orig_b020_l1e-2.sol` | 50 x 15 | 4,665 | -81689 | -31504 | **-159.30%** | recombine_runs.py: exact DP over the day holdings of 5 solutions, then day_swap.py polish (120 s, window moves) |
 | `po_a050_t15_orig_b020_l1e-3.sol` | 50 x 15 | 4,665 | -321964 | -321907 | **-0.02%** | recombine_runs.py: exact DP over the day holdings of 8 solutions, then day_swap.py polish (120 s, window moves) |

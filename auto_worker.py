@@ -118,23 +118,7 @@ def main(argv=None) -> int:
     bkv = best_known(po_base, args.budget, args.lam)
     print(f"{args.instance}: {len(inst.symbols)} assets, {inst.n_periods} days; best known {bkv}", flush=True)
 
-<<<<<<< HEAD
-    pipe_args = argparse.Namespace(lam=args.lam, size=args.size, methods=[args.method], time=args.time,
-                                   kick_blocks=args.kick_blocks, kicks=args.kicks, sa_reads=args.sa_reads,
-                                   sa_sweeps=args.sa_sweeps, no_sa=args.no_sa, seed=args.seed,
-                                   solutions=".", out=".", solver=args.solver,
-                                   qaoa_layers=args.qaoa_layers, qaoa_iters=args.qaoa_iters,
-                                   qaoa_shots=args.qaoa_shots, qaoa_top=args.qaoa_top,
-                                   qaoa_init=args.qaoa_init, tqa_dt=args.tqa_dt,
-                                   qaoa_compare_exact=args.qaoa_compare_exact,
-                                   qaoa_optimizer=args.qaoa_optimizer, qaoa_population=args.qaoa_population,
-                                   tqa_dt_range=args.tqa_dt_range, tqa_dt_sampling=args.tqa_dt_sampling,
-                                   qaoa_backend=args.qaoa_backend,
-                                   day_blocks=args.day_blocks, day_chains=args.day_chains,
-                                   day_sweeps=args.day_sweeps, day_share=args.day_share)
-=======
     pipe_args = argparse.Namespace(**vars(args), methods=[args.method], solutions=".", out=".")
->>>>>>> 6784ddb605f5e27c6b76dfaf32d6f6393abe1352
     rec = run_pipeline(model, bkv, pipe_args)
     rec["kick_one_day"] = args.kick_one_day
     sol = Path(rec["solution_file"])
