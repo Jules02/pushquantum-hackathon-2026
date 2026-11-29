@@ -3,6 +3,9 @@ import numpy as np
 import pytest
 from fractions import Fraction
 
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # repo root: qoblib_tools & co.
 import qoblib_tools as qt
 from quantum_reheat import QAOASeedStage, QuantumReheat, QuantumStats, StuckPolicy
 from solver_partitioned_sa import AnnealStage, PartitionSASolver, numpy_anneal

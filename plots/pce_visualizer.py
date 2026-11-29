@@ -12,12 +12,12 @@ By default, uses the smallest real QOBLIB portfolio problem:
 viewer can easily follow its exact Pauli-product rewiring from pre-PCE to post-PCE.
 
 Usage:
-    python pce_visualizer.py
-    python pce_visualizer.py --spotlight-edge 0
-    python pce_visualizer.py --encoding dense
-    python pce_visualizer.py --budget 3 --no-budget-equality
-    python pce_visualizer.py --save pce_transform.gif
-    python pce_visualizer.py --snapshots ./pce_frames
+    python plots/pce_visualizer.py
+    python plots/pce_visualizer.py --spotlight-edge 0
+    python plots/pce_visualizer.py --encoding dense
+    python plots/pce_visualizer.py --budget 3 --no-budget-equality
+    python plots/pce_visualizer.py --save pce_transform.gif
+    python plots/pce_visualizer.py --snapshots ./pce_frames
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ from pathlib import Path
 
 # Ensure sibling modules (qoblib_tools, portfolio_compact, per_day_pce) are importable
 # regardless of the current working directory.
-REPO_DIR = Path(__file__).resolve().parent
+REPO_DIR = Path(__file__).resolve().parent.parent
 if str(REPO_DIR) not in sys.path:
     sys.path.insert(0, str(REPO_DIR))
 

@@ -45,7 +45,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[2]
 AUTODATA = REPO / "AutoData"
 INSTANCES_DIR = REPO / "instances"
 CSV_PATH = REPO / "qoblib_instance_benchmarks.csv"

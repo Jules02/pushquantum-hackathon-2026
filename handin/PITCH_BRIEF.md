@@ -31,7 +31,7 @@ This is the brief for building the slides. Every number comes from `QUANTUM_STOR
 **Message:** a feasible, re-scored file for every instance, including the largest.
 
 Content (three or four big-number tiles):
-- **130** solution files, all feasible under the official referee (`qoblib_tools.py`).
+- **131** solution files, all feasible under the official referee (`qoblib_tools.py`).
 - **Largest instance:** `po_a400_t15_orig`, 400 assets × 15 days = **36,165 binary variables**, score
   **−3,162,386**. QOBLIB has no BKV for a200 / a400.
 - Also a200_t10: 12,110 binary variables, score −840,155.

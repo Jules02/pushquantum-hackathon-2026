@@ -4,8 +4,8 @@ Numbers are computed, not typed: hand-in file count from ``handin/*.sol``, the l
 from ``handin/RESULTS.md``, the win/tie/loss record and the a400 bars from the Aquora leaderboard
 (``results/leaderboard_2026-11-22.csv``, our team merged; see ``plot_head_to_head.py``).
 
-    .venv/bin/python plot_slide1.py            # handin/slide1_dark.png
-    .venv/bin/python plot_slide1.py --light    # handin/slide1_light.png
+    .venv/bin/python plots/plot_slide1.py            # handin/slide1_dark.png
+    .venv/bin/python plots/plot_slide1.py --light    # handin/slide1_light.png
 """
 
 from __future__ import annotations

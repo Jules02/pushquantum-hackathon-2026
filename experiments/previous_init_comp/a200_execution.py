@@ -24,12 +24,15 @@ from pathlib import Path
 import numpy as np
 from dotenv import load_dotenv
 
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # repo root: qoblib_tools & co.
 import qoblib_tools as qt
 from asset_groups import BlockEvaluator, _net_configs, make_groups, sa_start
 from auto_worker import load_instance_dir
 from qaoa_signed_blocks import block_qubo, decode, lagrange_mu, tqa_params
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[2]
 load_dotenv(REPO / ".env")
 
 from divi.backends import JobConfig, QoroService  # noqa: E402  (needs the API key loaded)

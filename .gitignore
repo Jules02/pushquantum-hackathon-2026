@@ -13,10 +13,9 @@ __pycache__/
 qoro_venv/
 # Hand-in solutions are tracked
 !handin/*.sol
-<<<<<<< HEAD
-# AutoRunner
+# AutoRunner output
 AutoData/
-# Earlier init comparison (auto runner, init_comp, AutoData)
-previous init comp calculations/
-=======
->>>>>>> 6784ddb605f5e27c6b76dfaf32d6f6393abe1352
+
+# Editor settings and the organisers' challenge brief (kept local)
+.vscode/
+PushQuantum-2026.pdf

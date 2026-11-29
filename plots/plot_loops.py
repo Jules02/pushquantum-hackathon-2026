@@ -16,6 +16,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import MaxNLocator  # noqa: E402
 
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # repo root: qoblib_tools & co.
 from grid_runs import load_bkv, lam_tag  # noqa: E402
 
 QAOA, BASE = "#2a78d6", "#eb6834"  # categorical slots 1-2 (validated: CVD ΔE 24.7, contrast >= 3:1)

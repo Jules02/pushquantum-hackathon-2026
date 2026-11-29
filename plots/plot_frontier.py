@@ -4,11 +4,11 @@ x = binary variables of the instance (log). y = leaderboard-style gap (score - r
 (symlog, linear within ±10%, axis inverted so negative = better is at the top): the reference is QOBLIB's best-known value (BKV) where one exists, otherwise
 (a200 / a400) the best score anyone has, on the leaderboard or in our local results.
 
-Ours = ``handin/RESULTS.md`` (all 130 hand-in files) plus local runs not yet on the leaderboard
+Ours = ``handin/RESULTS.md`` (every hand-in file) plus local runs not yet on the leaderboard
 (``EXTRA_LOCAL``). Others = ``results/leaderboard_2026-11-22.csv`` minus our own rows.
 
-    .venv/bin/python plot_frontier.py            # dark, handin/frontier_dark.png
-    .venv/bin/python plot_frontier.py --light    # light, handin/frontier_light.png
+    .venv/bin/python plots/plot_frontier.py            # dark, handin/frontier_dark.png
+    .venv/bin/python plots/plot_frontier.py --light    # light, handin/frontier_light.png
 """
 
 from __future__ import annotations
@@ -18,6 +18,9 @@ import csv
 import re
 import zlib
 from pathlib import Path
+
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root: qoblib_tools & co.
 from collections import defaultdict
 
 import numpy as np
