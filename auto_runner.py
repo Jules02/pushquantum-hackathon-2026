@@ -1636,16 +1636,18 @@ def find_solution_file(run_dir: Path, task: InstanceTask, existing_before: set[P
         f"{task.base_name}_b{task.budget:03d}_l{lam_dec}.sol",
         f"{task.base_name}.sol",
     ]
-    for name in preferred_names:
-        candidate = run_dir / name
-        if candidate.is_file():
-            return candidate
+    for base_dir in (run_dir, run_dir / "solutions2"):
+        for name in preferred_names:
+            candidate = base_dir / name
+            if candidate.is_file():
+                return candidate
 
     # Fallback: any newly created .sol file referencing this instance base
     base_no_prefix = task.base_name.removeprefix("po_")
     candidates = [
         p
-        for p in run_dir.glob("*.sol")
+        for base_dir in (run_dir, run_dir / "solutions2")
+        for p in base_dir.glob("*.sol")
         if p not in existing_before and not p.name.endswith(".ckpt.sol")
         and (base_no_prefix in p.name or task.base_name in p.name)
     ]
@@ -2125,7 +2127,7 @@ def start_task_job(
     cmd, env = build_target_command(
         script_path, task, task_cwd, local, extra_args=extra_args
     )
-    existing_sols = set(task_cwd.glob("*.sol"))
+    existing_sols = set(task_cwd.glob("*.sol")) | set((task_cwd / "solutions2").glob("*.sol"))
 
     credits_before: float | None = None
     if not local and track_credits:
