@@ -1,16 +1,8 @@
-<<<<<<< HEAD
-# QOBLIB: partitioned simulated annealing
-instance po_a050_t10_s02
-budget 20
-lambda 0.01
-objective -59407
-=======
 # recombine_runs.py: exact DP over the day holdings of 9 solutions, then day_swap.py polish (120 s, window moves)
 instance po_a050_t10_s02
 budget 20
 lambda 0.01
 objective -60940
->>>>>>> d8e593b8632d13455023532d80170d8053fd4018
 # period symbol long short
 0 ABBV 1 0
 0 ACN 0 2
@@ -29,45 +21,6 @@ objective -60940
 0 TMUS 1 0
 0 WMT 0 2
 0 XOM 0 1
-<<<<<<< HEAD
-1 AAPL 1 0
-1 ACN 0 1
-1 AMD 0 1
-1 AMZN 0 1
-1 AVGO 1 0
-1 AXP 0 1
-1 COST 0 1
-1 CVX 0 1
-1 HD 0 1
-1 JPM 1 0
-1 KO 2 0
-1 LIN 1 0
-1 MA 1 0
-1 META 1 0
-1 MS 0 1
-1 NVDA 1 0
-1 PG 1 0
-1 TMUS 1 0
-1 V 1 0
-2 AAPL 2 0
-2 ABBV 1 0
-2 ACN 0 1
-2 AMZN 1 0
-2 BAC 1 0
-2 BX 0 1
-2 CAT 1 0
-2 CVX 0 1
-2 GE 1 0
-2 HD 0 1
-2 JPM 0 1
-2 KO 1 0
-2 NFLX 1 0
-2 NOW 0 1
-2 ORCL 0 1
-2 PEP 0 1
-2 TMUS 0 1
-2 WMT 1 0
-=======
 1 ADBE 0 1
 1 AMD 0 1
 1 AMZN 1 0
@@ -86,7 +39,6 @@ objective -60940
 1 PEP 1 0
 1 TMUS 2 0
 1 TSLA 1 0
->>>>>>> d8e593b8632d13455023532d80170d8053fd4018
 4 AAPL 0 1
 4 ABT 1 0
 4 BAC 1 0
@@ -106,42 +58,6 @@ objective -60940
 4 TSLA 0 1
 4 UNH 0 1
 4 XOM 1 0
-<<<<<<< HEAD
-5 AAPL 0 1
-5 CAT 1 0
-5 CVX 2 0
-5 GS 2 0
-5 JNJ 2 0
-5 JPM 0 2
-5 KO 0 1
-5 LIN 0 1
-5 LLY 0 1
-5 MSFT 0 1
-5 NOW 1 0
-5 PG 0 1
-5 PM 1 0
-5 TMO 1 0
-5 WFC 0 1
-5 WMT 1 0
-6 AAPL 0 1
-6 ABT 0 1
-6 AMD 0 1
-6 BAC 0 1
-6 BX 1 0
-6 CRM 1 0
-6 GE 1 0
-6 ISRG 1 0
-6 JNJ 1 0
-6 KO 0 1
-6 MSFT 2 0
-6 NFLX 1 0
-6 NOW 0 1
-6 ORCL 0 1
-6 PEP 1 0
-6 PM 1 0
-6 TMUS 0 1
-6 UNH 0 2
-=======
 5 ABBV 0 1
 5 BAC 1 0
 5 CVX 1 0
@@ -178,7 +94,6 @@ objective -60940
 6 TMUS 0 1
 6 UNH 0 2
 6 WFC 1 0
->>>>>>> d8e593b8632d13455023532d80170d8053fd4018
 7 AXP 0 1
 7 BX 1 0
 7 CRM 1 0

@@ -13,10 +13,25 @@ __pycache__/
 qoro_venv/
 # Hand-in solutions are tracked
 !handin/*.sol
-<<<<<<< HEAD
-# AutoRunner
+# AutoRunner output
 AutoData/
-# Earlier init comparison (auto runner, init_comp, AutoData)
-previous init comp calculations/
-=======
->>>>>>> 6784ddb605f5e27c6b76dfaf32d6f6393abe1352
+
+# Editor settings, the organisers' challenge brief and our pitch brief (kept local)
+.vscode/
+PushQuantum-2026.pdf
+handin/PITCH_BRIEF.md
+
+# Hackathon-only material (kept local): the Aqora upload tooling, the scraped leaderboard,
+# the plots built from it, and the prompt behind auto_runner.py
+solution_sender.py
+submission/
+results/leaderboard_*.csv
+plots/plot_head_to_head.py
+plots/plot_frontier.py
+plots/plot_slide1.py
+plots/plot_team_frontier.py
+handin/slide1_*.png
+handin/head_to_head_*.png
+handin/team_frontier_*.png
+handin/frontier_*.png
+AutoRunner.md

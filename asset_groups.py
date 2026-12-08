@@ -353,12 +353,9 @@ def iterated_search(
     verbose: bool = True,
     day_solver: BlockSolver | None = None,
     day_share: float = 0.5,
-<<<<<<< HEAD
     max_kicks: int = 0,
-=======
     kick_one_day: bool = False,
     on_improve: Callable | None = None,
->>>>>>> 6784ddb605f5e27c6b76dfaf32d6f6393abe1352
 ) -> dict:
     """Clamp-and-iterate, then repeated kicks + local re-optimisation (keep if better).
 
@@ -747,11 +744,8 @@ def run_pipeline(model: qt.PortfolioModel, bkv, args) -> dict:
     r = iterated_search(model, groups, L=L, S=S, time_limit=args.time, on_improve=on_improve, kick_blocks=args.kick_blocks,
                         kick_size=args.size, solver=solver, seed=args.seed, verbose=False,
                         day_solver=day_solver, day_share=getattr(args, "day_share", 0.5),
-<<<<<<< HEAD
-                        max_kicks=getattr(args, "kicks", 0))
-=======
+                        max_kicks=getattr(args, "kicks", 0),
                         kick_one_day=getattr(args, "kick_one_day", False))
->>>>>>> 6784ddb605f5e27c6b76dfaf32d6f6393abe1352
     rec["solver"] = describe()
     if day_solver is not None:
         rec["day_blocks"] = dict(day_solver.summary(), share=args.day_share, moves=r["day_moves"],

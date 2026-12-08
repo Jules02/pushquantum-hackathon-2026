@@ -160,42 +160,39 @@ print(qt.check_network_solution("network12.sol", 12, qt.load_network_demand(12))
 
 ## Files in this folder
 
-| File | |
+The upstream kit (notebooks, `qoblib_tools.py`) is unchanged; everything else is our team's work.
+Run every script from the repository root, e.g. `python day_swap.py …` or `python plots/plot_loops.py`.
+
+| Path | |
 |---|---|
 | `README.md` | This file |
-| `00_main_qubo_101.ipynb` | Main notebook: setup, QUBO 101, choosing a problem, handing in |
-| `01_portfolio_optimisation.ipynb` | Portfolio optimisation (QOBLIB 06) |
-| `02_network_design.ipynb` | Network design (QOBLIB 08) |
+| `00_main_qubo_101.ipynb` … `02_network_design.ipynb` | Upstream notebooks: setup and QUBO 101, portfolio optimisation (QOBLIB 06), network design (QOBLIB 08) |
 | `03_encoding_and_objectives.ipynb` | Copy of 01 plus a comparison of PCE encodings and objectives |
-| `handin/` | Our hand-in: verified `.sol` files, `README.md`, `RESULTS.md`, `QUANTUM_STORY.md` |
-| `experiments/` | Dead-end and side experiments not used by the hand-in, kept for the record |
-| `qoblib_tools.py` | Helper and referee for 01 and 02 |
+| `qoblib_tools.py` | Helper and referee for 01 and 02 (upstream; don't edit) |
+| `handin/` | **Our hand-in**: verified `.sol` files, `README.md`, `RESULTS.md`, `QUANTUM_STORY.md`, plots |
+| **Hand-in pipeline** | |
+| `portfolio_compact.py` | Exact compact QUBO for the portfolio problem |
+| `asset_groups.py` | Block evaluator and asset-group clamp-and-iterate search (SA / exact / QAOA block solvers) |
+| `qaoa_signed_blocks.py` | Signed 3-bit block QUBO and the TQA-started QAOA block solver |
+| `big_blocks.py` | Whole-day blocks for the asset-group pipeline |
+| `day_swap.py`, `day_swap_parallel.py` | Whole-day pair-move descent + per-day ILS; parallel day-shard driver for a200/a400 |
+| `grid_runs.py` | Grid driver over every (instance, λ, seed) with a best-known value |
+| `exact_dp.py` | Exact dynamic program over day holdings: proves every a010 optimum |
+| `recombine_runs.py` | Exact DP over the day holdings of several solutions |
+| `warm_day_qaoa.py` | Warm-start whole-day QAOA (MPS swap network, up to 1,200 qubits) and the hybrid loop |
+| `day_qaoa_cloud.py`, `cloud_probe.py` | Whole-day QAOA on Qoro's cloud; cloud latency / cost probe |
+| `make_handin.py` | Re-scores every candidate and writes `handin/` and `handin/RESULTS.md` |
+| **Tools** | |
+| `solution_checker.py` | Check one `.sol` file with the referee |
+| `auto_runner.py`, `auto_worker.py` | Multi-instance runner (output in `AutoData/`, not committed) and its asset-group worker |
+| `qoblib_instance_benchmarks.csv` | QOBLIB instance table with best-known values |
+| `instances/` | QOBLIB portfolio instances, used offline by the scripts |
+| `submissions/` | QOBLIB's published reference submissions (the best-known solutions) |
+| **Analysis and record** | |
+| `plots/` | Analysis plots (`plot_loops.py` writes into `handin/`; the others into `plots/figures/`) |
+| `results/` | Logs and intermediate solutions of every run cited in the hand-in, one folder per experiment |
+| `experiments/` | Dead ends and side experiments not used by the hand-in, kept for the record ([`experiments/README.md`](experiments/README.md)) |
 | `LICENSE` | Apache-2.0 |
 
-Created when you run the notebooks (ignored by git): `qoblib_data/` (downloaded instances), the `.sol`
-files, `__pycache__/`.
-
-## Quantum reheat (optional, experimental)
-
-`--quantum-reheat {off,always,stuck}` (default `off`; off is the previous behaviour).
-
-After the first SA stage of a block, a TQA-initialised QAOA is run on the block QUBO. Its
-lowest-energy samples, picked greedily for Hamming diversity, replace the usual start states
-of the following SA reheat stage (run at `--quantum-reheat-scale`). QAOA samples are also
-scored as ordinary candidates and can become the incumbent.
-
-**This is a heuristic restart distribution, not a sampler with detailed balance.** The QAOA
-samples come from a finite-shot, finite-depth circuit, and neither their probabilities nor
-the SA acceptance rule form a Markov chain with a known stationary distribution. Do not read
-it as exact SA/PT or as evidence of quantum advantage. The ablation in
-`bench_quantum_reheat.py` is the only evidence it helps.
-
-It is skipped (and counted in `sa.quantum`) when:
-- the block has fewer than `--quantum-min-qubits` (24) or more than `--quantum-max-qubits`
-  (26) QUBO variables (3 per asset: use `--group-size 8`);
-- `--quantum-budget` QAOA runs per seed are spent;
-- the policy says the block is not stuck (`stuck`: no improvement after stage 1, or a
-  plateau of near-minimal reads, or the same block failed to improve last time);
-- `--reheats 0` or `--block-solver exact`.
-
-Unchanged blocks reuse cached QAOA samples. Credits are 0 on the local simulator.
+Created when you run things (ignored by git): `qoblib_data/` (downloaded instances), `AutoData/`, the `.sol`
+files outside `handin/`, `__pycache__/`.
