@@ -16,6 +16,7 @@ qoro_venv/
 # AutoRunner output
 AutoData/
 
-# Editor settings and the organisers' challenge brief (kept local)
+# Editor settings, the organisers' challenge brief and our pitch brief (kept local)
 .vscode/
 PushQuantum-2026.pdf
+handin/PITCH_BRIEF.md
