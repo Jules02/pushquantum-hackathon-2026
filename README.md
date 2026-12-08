@@ -161,7 +161,7 @@ print(qt.check_network_solution("network12.sol", 12, qt.load_network_demand(12))
 ## Files in this folder
 
 The upstream kit (notebooks, `qoblib_tools.py`) is unchanged; everything else is our team's work.
-Run every script from the repository root, e.g. `python day_swap.py …` or `python plots/plot_frontier.py`.
+Run every script from the repository root, e.g. `python day_swap.py …` or `python plots/plot_loops.py`.
 
 | Path | |
 |---|---|
@@ -169,7 +169,7 @@ Run every script from the repository root, e.g. `python day_swap.py …` or `pyt
 | `00_main_qubo_101.ipynb` … `02_network_design.ipynb` | Upstream notebooks: setup and QUBO 101, portfolio optimisation (QOBLIB 06), network design (QOBLIB 08) |
 | `03_encoding_and_objectives.ipynb` | Copy of 01 plus a comparison of PCE encodings and objectives |
 | `qoblib_tools.py` | Helper and referee for 01 and 02 (upstream; don't edit) |
-| `handin/` | **Our hand-in**: verified `.sol` files, `README.md`, `RESULTS.md`, `QUANTUM_STORY.md`, pitch plots |
+| `handin/` | **Our hand-in**: verified `.sol` files, `README.md`, `RESULTS.md`, `QUANTUM_STORY.md`, plots |
 | **Hand-in pipeline** | |
 | `portfolio_compact.py` | Exact compact QUBO for the portfolio problem |
 | `asset_groups.py` | Block evaluator and asset-group clamp-and-iterate search (SA / exact / QAOA block solvers) |
@@ -184,14 +184,12 @@ Run every script from the repository root, e.g. `python day_swap.py …` or `pyt
 | `make_handin.py` | Re-scores every candidate and writes `handin/` and `handin/RESULTS.md` |
 | **Tools** | |
 | `solution_checker.py` | Check one `.sol` file with the referee |
-| `solution_sender.py` | Queue a `.sol` on Aqora (you still press *Submit* on the website) |
-| `auto_runner.py`, `auto_worker.py`, `AutoRunner.md` | Multi-instance runner (output in `AutoData/`, not committed) and its asset-group worker |
+| `auto_runner.py`, `auto_worker.py` | Multi-instance runner (output in `AutoData/`, not committed) and its asset-group worker |
 | `qoblib_instance_benchmarks.csv` | QOBLIB instance table with best-known values |
 | `instances/` | QOBLIB portfolio instances, used offline by the scripts |
 | `submissions/` | QOBLIB's published reference submissions (the best-known solutions) |
-| `submission/` | Aqora upload metadata (one `.json` per hand-in file) |
 | **Analysis and record** | |
-| `plots/` | Pitch and analysis plots (`plot_*.py` write into `handin/`; the others into `plots/figures/`) |
+| `plots/` | Analysis plots (`plot_loops.py` writes into `handin/`; the others into `plots/figures/`) |
 | `results/` | Logs and intermediate solutions of every run cited in the hand-in, one folder per experiment |
 | `experiments/` | Dead ends and side experiments not used by the hand-in, kept for the record ([`experiments/README.md`](experiments/README.md)) |
 | `LICENSE` | Apache-2.0 |

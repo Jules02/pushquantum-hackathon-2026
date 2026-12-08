@@ -115,7 +115,7 @@ BUDGET_BY_ASSETS: dict[int, int] = {
     400: 100,
 }
 
-# Predefined test suites in the exact order specified in AutoRunner.md
+# Predefined test suites, in the order of the runner's original spec
 TEST_SUITES_ORDERED: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "CompareToBest",
@@ -187,7 +187,7 @@ TEST_SUITES_ORDERED: tuple[tuple[str, tuple[str, ...]], ...] = (
 TEST_SUITE_NAMES: tuple[str, ...] = tuple(name for name, _ in TEST_SUITES_ORDERED)
 TEST_SUITES_MAP: dict[str, tuple[str, ...]] = dict(TEST_SUITES_ORDERED)
 
-# Regex matching all instance formats in AutoRunner.md and qoblib_instance_benchmarks.csv
+# Regex matching all instance formats in qoblib_instance_benchmarks.csv
 INSTANCE_SPEC_RE = re.compile(
     r"^(?:p[o0]_)?"
     r"a(?P<assets>\d+)_"
@@ -2531,7 +2531,7 @@ def build_final_report(
     throttle_events: list[dict[str, Any]] | None = None,
     solver_args: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Assemble the final JSON structure specified in ``AutoRunner.md``."""
+    """Assemble the final JSON output structure."""
     grouped = _group_results_by_instance(results)
     instance_names = [name for name, _ in grouped]
     per_instance_blocks: dict[str, Any] = {}

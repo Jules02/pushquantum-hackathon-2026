@@ -4,8 +4,7 @@ Every candidate .sol under the given result folders (and the current handin/) is
 re-scored with the official referee (``qoblib_tools.PortfolioModel.score``). Per
 instance the best feasible one is copied to ``handin/<instance>_b<B>_l<λ>.sol`` (only
 if it beats the file already there), and ``handin/RESULTS.md`` lists every hand-in file
-with its gap to QOBLIB's best-known value. ``submission/<stem>.json`` gets the qubit
-count and method line for the Aqora upload (``submission/upload.py``).
+with its gap to QOBLIB's best-known value.
 
     python make_handin.py --dirs results/grid results/grid_polish results/day_swap
 """
@@ -13,7 +12,6 @@ count and method line for the Aqora upload (``submission/upload.py``).
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 from pathlib import Path
 
@@ -54,10 +52,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--prefer", nargs="*", default=["results/exact_dp"],
                     help="folders whose files win ties (e.g. proven-optimal DP solutions)")
-    ap.add_argument("--quantum", default="{}",
-                    help='JSON {stem: [qubits, method]} for files a quantum program contributed to')
     a = ap.parse_args()
-    quantum = json.loads(a.quantum)
     pref = [Path(d).resolve() for d in a.prefer]
     preferred = lambda p: any(d in Path(p).resolve().parents for d in pref)  # noqa: E731
     bkv = load_bkv()
@@ -132,24 +127,6 @@ def main():
     (HANDIN / "RESULTS.md").write_text("\n".join(lines) + "\n")
     print(f"wrote {HANDIN / 'RESULTS.md'}: {len(rows)} files, {len(beat)} beat / {len(match)} match / "
           f"{len(worse)} above BKV")
-
-    # Aqora upload folder: .sol + .json per instance. Entries already there (some come from
-    # teammates' runs, with their own method line) are replaced only by a better solution.
-    sub = Path("submission")
-    sub.mkdir(exist_ok=True)
-    n_sub = 0
-    for r in rows:
-        stem = r["file"][:-4]
-        ssol, sjson = sub / f"{stem}.sol", sub / f"{stem}.json"
-        if ssol.exists() and sjson.exists() and stem not in quantum:
-            _, _, old = score(ssol)
-            if old.feasible and old.objective <= r["score"]:
-                continue
-        q, meth = quantum.get(stem, (0, r["method"] or "classical"))
-        shutil.copyfile(HANDIN / r["file"], ssol)
-        sjson.write_text(json.dumps({"qubits": q, "method": meth}))
-        n_sub += 1
-    print(f"submission/: {n_sub} entries written or updated")
 
 
 if __name__ == "__main__":
