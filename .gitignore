@@ -15,6 +15,8 @@ qoro_venv/
 !handin/*.sol
 # AutoRunner output
 AutoData/
+# Backend test measurements (they contain the computer's name)
+backend_test/statevector.jsonl
 
 # Editor settings, the organisers' challenge brief and our pitch brief (kept local)
 .vscode/

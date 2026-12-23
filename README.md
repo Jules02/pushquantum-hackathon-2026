@@ -188,6 +188,8 @@ Run every script from the repository root, e.g. `python day_swap.py …` or `pyt
 | `qoblib_instance_benchmarks.csv` | QOBLIB instance table with best-known values |
 | `instances/` | QOBLIB portfolio instances, used offline by the scripts |
 | `submissions/` | QOBLIB's published reference submissions (the best-known solutions) |
+| `backend_test/` | Times and credits of a QAOA circuit on the local CPU, Qoro CPU and Qoro GPU, and the function that picks the backend from the number of qubits ([`backend_test/README.md`](backend_test/README.md)) |
+| `example_backend.py` | Example of the backend choice: one problem on each backend |
 | **Analysis and record** | |
 | `plots/` | Analysis plots (`plot_loops.py` writes into `handin/`; the others into `plots/figures/`) |
 | `results/` | Logs and intermediate solutions of every run cited in the hand-in, one folder per experiment |
