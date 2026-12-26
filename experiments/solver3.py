@@ -10,11 +10,17 @@ Changes from solver2.py:
        plus multi-day block-perturbation iterated local search in fast_local_search.
 """
 
+# Todo:
+# Run the quantum runs for longer.
+# Run the SA pipeline first instead of the classical SA (wont work as of now, as ).
+# Run without partitioning.
+
 from __future__ import annotations
 
 import argparse
 from fractions import Fraction
 import itertools
+import json
 import math
 import os
 from pathlib import Path
@@ -63,7 +69,7 @@ SHOTS = 2_000
 MC_POPULATION = 15
 MC_BEST_SETS = 3
 MC_ITERATIONS = 3          # Iterations per ProgressivePCE step
-N_LAYERS = 1
+N_LAYERS = 3
 CLUSTER_SIZE_A = 150       # Per-day signed variables per cluster (150 vars = 50 assets)
 CLUSTER_SIZE_B = 240       # Full-horizon signed variables per cluster
 INITIAL_ALPHA = 3.0        # Divi ProgressivePCE default initial_alpha
@@ -73,11 +79,19 @@ MAX_ALPHA = 10_000.0
 BEAM_WIDTH = 12
 N_PARTITION_CANDIDATES = 8
 TOP_SOLUTIONS = 15
-ILS_POLISH_SECONDS = 5.0
+ILS_POLISH_SECONDS = 0.0    #to switch off Local search, set it to 0.
 
 # 3-bit signed encoding lookup tables (8 bitstrings in {0,1}^3 -> v in [-3..3])
 _CODES = np.array(list(itertools.product([0, 1], repeat=3)), dtype=np.int64)
 _SUBSETS = [(), (0,), (1,), (2,), (0, 1), (0, 2), (1, 2), (0, 1, 2)]
+
+# Best SA pipeline objective values (auto_worker.py --time 300 --day-blocks, lambda=1e-4)
+sa_objvals: dict[int, int] = {
+    28: -1029109,
+    29: -1074982,
+    34: -1505429,
+    35: -1496146,
+}
 
 
 # ---------------------------------------------------------------------------
@@ -505,7 +519,8 @@ def repair_fast_portfolio(
 
     Example: if capital=10, max_cash=15 (so net in [-5, 10]), budget=50, and day `t` has
     sum(v)=12 (too_long), greedily drops 1 long unit at a time from whichever held long
-    asset yields the lowest `day_asset_costs` until all constraints hold.
+    asset yields the lowest cost (specifically the function day_asset_costs) until all
+    constraints hold.
     """
     T, ub = model.n_periods, model.ub
     max_cash = (1 << model.cash_slack_bits) - 1
@@ -557,11 +572,11 @@ def _polish_arrays_1_and_2_unit(
     # repaired starting arrays (L, S), net positions v = L - S, and risk gradient h = R2 @ v.
     T, A_count = model.n_periods, len(model.symbols)
     R = model.risk
-    R2 = R + R.transpose(0, 2, 1)
+    R2 = R + R.transpose(0, 2, 1)   #symmetrizes the R matrix.
     Rdiag = np.diagonal(R, axis1=1, axis2=2)
     L, S = repair_fast_portfolio(model, rs_sym, L_in, S_in)
     v = L - S
-    h = np.einsum("tij,tj->ti", R2, v)
+    h = np.einsum("tij,tj->ti", R2, v)   # risk gradient vector: h[t,a] is how much the risk increases if the position of asset a changes on day t.
     max_cash = (1 << model.cash_slack_bits) - 1
     max_count = (1 << model.count_slack_bits) - 1
 
@@ -605,7 +620,7 @@ def _polish_arrays_1_and_2_unit(
                         continue
                     # Compute exact vectorized objective delta of shape (T, A):
                     # risk change (dv * h + R_diag), return change, short fee, and cash interest change.
-                    delta = dv * h + Rdiag
+                    delta = dv * h + Rdiag      #found by deriving the risk objective: f(v) = v^T R v
                     delta[:-1] -= dv * model.ret
                     if side_idx == 1:
                         delta += d * model.sc
@@ -761,10 +776,13 @@ def fast_local_search(
 
     Overcomes single-move local minima where budget B and capital C bind, finding
     strictly lower objective values while maintaining 100% official QOBLIB feasibility.
+
+    Works by running 1 iteration of _polish_arrays_1_and_2_unit(), then if ils_seconds > 0
+
     """
     # Step 1: polish the starting positions to a 1-unit + 2-asset local optimum.
     t0 = time.time()
-    L, S = model.to_arrays(positions)
+    L, S = model.to_arrays(positions)   # L and S have the shape (T i.e. days, A i.e. assets). Each entry is the position on that day for that asset.
     L_best, S_best = _polish_arrays_1_and_2_unit(
         model, rs_sym, L, S, max_rounds=max_rounds, max_pair_passes=60
     )
@@ -784,7 +802,7 @@ def fast_local_search(
     while time.time() - t0 < ils_seconds:
         L_try, S_try = L_best.copy(), S_best.copy()
         v_try = L_try - S_try
-        n_kdays = int(rng.integers(1, min(4, active_limit + 1)))
+        n_kdays = int(rng.integers(1, min(4, active_limit + 1)))    # "kick days": number of days to perturb
         kdays = rng.choice(active_limit, size=n_kdays, replace=False)
         # Drop 2-7 currently held positions on each selected kick day to escape local optima.
         for t in kdays:
@@ -924,6 +942,9 @@ def solve_approach_a(
 
     # Active trading days are 0..T-2 (day T-1 is terminal liquidation). Optionally subsample
     # `days_limit` evenly spaced days (e.g., T=10, days_limit=4 -> [0, 3, 6, 8]).
+    # if days_limit is set, then quantum will only optimize of days_limit number of days, and rest will be
+    # taken from classical results.
+    # TODO: check the below if-statement code, maybe it can be simplified.
     active_days = list(range(max(1, T - 1)))
     if days_limit is not None and days_limit < len(active_days):
         idx = np.linspace(0, len(active_days) - 1, days_limit, dtype=int)
@@ -1120,6 +1141,9 @@ def solve_approach_b(
             if pol_sc.feasible and pol_sc.objective < best_post_sc.objective:
                 best_post_pos, best_post_sc = pol_pos, pol_sc
 
+    best_post_pos = fast_local_search(model, rs_sym, best_post_pos, seed=seed + 100)
+    best_post_sc = model.score(best_post_pos)
+
     return {
         "approach": "B",
         "encoding": encoding_name,
@@ -1257,7 +1281,7 @@ def main(argv: list[str] | None = None) -> int:
                         shots=args.shots,
                         seed=seed,
                         deadline=deadline,
-                        warm_positions=empty_ls_pos,
+                        #warm_positions=empty_ls_pos,
                     )
                 else:
                     res = solve_approach_b(
@@ -1283,9 +1307,10 @@ def main(argv: list[str] | None = None) -> int:
 
     # Pick best feasible run (lowest objective); fall back to classical baseline if infeasible or worse.
     best_run = min(exp_runs, key=lambda r: (0 if r["feasible"] else 1, r["objective"]))
-    best_positions = best_run["positions"]
-    if not best_run["feasible"] or best_run["objective"] > empty_ls_obj:
-        best_positions = empty_ls_pos
+    use_classical = not best_run["feasible"] or best_run["objective"] >= empty_ls_obj
+    best_positions = empty_ls_pos if use_classical else best_run["positions"]
+    chosen = "classical (tie)" if (best_run["feasible"] and best_run["objective"] == empty_ls_obj) else ("classical" if use_classical else f"quantum ({best_run['approach']})")
+    print("AUTORUNNER_RESULT:", json.dumps({"score": empty_ls_obj if use_classical else best_run["objective"], "chosen": chosen, "classical": empty_ls_obj, "quantum": {f"{r['approach']}-{r['encoding']}-s{r['seed']}": r["objective"] for r in exp_runs}}))
 
     # Write final `.sol` file in QOBLIB format under `solutions2/`.
     sol_path = resolve_solution_path(args.instance, base_name, args.budget, args.lam)
